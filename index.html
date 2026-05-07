@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rusticheli - Lustrado de Muebles</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+        <a href="#inicio">
+      <img src="imagenes/logo.png"eg alt="Rusticheli Logo" />
+        </a>
+    </div>
+
+    <!-- Botón hamburguesa (visible en móvil) -->
+    <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+      ☰
+    </button>
+
+    <nav id="main-nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div class="hero-content">
+      <h1>Transformamos tus muebles</h1>
+      <p>Especialistas en lustrado y restauración con acabados únicos.</p>
+      <a href="#contacto" class="btn">Contacto</a>
+    </div>
+  </section>
+
+  <section id="servicios" class="servicios">
+    <h2>Nuestros Servicios</h2>
+    <div class="servicios-grid">
+      <div class="servicio">
+        <h3>Lustrado de Muebles</h3>
+        <p>Devolvemos el brillo original con técnicas profesionales y materiales de alta calidad.</p>
+      </div>
+      <div class="servicio">
+        <h3>Restauración</h3>
+        <p>Reparamos y renovamos piezas antiguas para que luzcan como nuevas.</p>
+      </div>
+      <div class="servicio">
+        <h3>Mantenimiento</h3>
+        <p>Prolonga la vida útil de tus muebles con nuestro servicio de cuidado y protección.</p>
+      </div>
+    </div>
+  </section>
+
+ <section id="galeria" class="galeria">
+  <h2>Galería</h2>
+  <div class="galeria-grid">
+
+    <img src="imagenes/mesa.jpeg"eg alt="Mesa restaurada"
+         data-large="imagenes/mesa.jpeg" />
+
+    <img src="imagenes/number1.jpeg" alt="Mueble clásico restaurado"
+         data-large="imagenes/number1.jpeg" />
+
+    <img src="imagenes/gott.jpeg" alt="Juego de mesa y sillas"
+         data-large="imagenes/gott.jpeg" />
+
+    <img src="imagenes/barra.jpeg" alt="Barra de madera"
+         data-large="imagenes/barra.jpeg" />
+
+    <img src="imagenes/bicolor.jpeg" alt="Mesa madera bicolor"
+         data-large="imagenes/bicolor.jpeg" />
+
+           <img src="imagenes/sillas.jpeg" alt="Sillas"
+         data-large="imagenes/sillas.jpeg" />
+
+           <img src="imagenes/sillaA.jpeg" alt="Silla"
+         data-large="imagenes/sillaA.jpeg" />
+
+           <img src="imagenes/pata de silla.jpeg" alt="Pata de la silla"
+         data-large="imagenes/pata de silla.jpeg" />
+
+
+
+  </div>
+</section>
+
+<section id="galeria" class="galeria">
+  <h2>Interiores y Exteriores</h2>
+
+<div class="galeria-grid subgrid">
+  <div class="subgaleria">
+    <div class="galeria-grid">
+      <img src="imagenes/escalera.jpeg" alt="Mesa restaurada" data-large="imagenes/escalera.jpeg" />
+      <img src="imagenes/escalera2.jpeg" alt="Mueble clásico restaurado" data-large="imagenes/escalera2.jpeg" />
+      <img src="imagenes/escalera3.jpeg" alt="Juego de mesa y sillas" data-large="imagenes/escalera3.jpeg" />
+      <img src="imagenes/exterior1.jpeg" alt="Juego de mesa y sillas" data-large="imagenes/exterior1.jpeg" />
+      <img src="imagenes/exterior2.jpeg" alt="Juego de mesa y sillas" data-large="imagenes/exterior2.jpeg" />
+       <img src="imagenes/exterior3.jpeg" alt="Juego de mesa y sillas" data-large="imagenes/exterior3.jpeg" />
+    </div>
+  </div>
+</div>
+    <section class="eslogan-madera">
+  <h2>Pasión por la madera</h2>
+</section>
+
+
+  <section id="contacto" class="contacto">
+    <h2>Contacto</h2>
+    <div class="info-contacto">
+      <p>📞 <a href="tel:+5492235333088">+54 9 223 533 3088</a></p>
+      <p>✉️ <a href="mailto:rusticheli@gmail.com">rusticheli@gmail.com</a></p>
+      <p>📍 Mar del Plata, Buenos Aires</p> 
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Rusticheli - Lustrado de Muebles</p>
+  </footer>
+
+  <!-- Lightbox / Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog">
+    <button class="lightbox-close" aria-label="Cerrar">✕</button>
+    <img src="" alt="Imagen ampliada" id="lightbox-img" />
+  </div>
+
+  <script>
+    // --- Menú hamburguesa ---
+    const hamburger = document.querySelector('.hamburger');
+    const nav = document.getElementById('main-nav');
+
+    hamburger.addEventListener('click', () => {
+      const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+      hamburger.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+    });
+
+    // --- Lightbox ---
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeBtn = document.querySelector('.lightbox-close');
+
+    document.querySelectorAll('.galeria-grid img').forEach(img => {
+      img.addEventListener('click', () => {
+        const largeSrc = img.dataset.large || img.src;
+        lightboxImg.src = largeSrc;
+        lightbox.setAttribute('aria-hidden', 'false');
+        lightbox.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('show');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    closeBtn.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('show')) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
+
